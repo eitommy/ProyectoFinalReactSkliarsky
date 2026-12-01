@@ -1,111 +1,60 @@
-# 🛒 Proyecto Final React — SkliarskySport
-### E-commerce de Ropa Deportiva · React + Firebase
+# SkliarskySport | E-commerce con React y Firebase
 
-Este proyecto es mi entrega final del curso de **React**, donde desarrollé una Single Page Application completa de e-commerce llamada **SkliarskySport**, enfocada en la venta de ropa deportiva.
+Proyecto final académico de React: aplicación SPA de comercio electrónico de ropa deportiva.
 
-La app permite navegar por categorías, ver productos, ver sus detalles, administrar un carrito de compras persistente, y finalizar la compra generando una orden en Firebase.
+## Funcionalidades
 
----
+- Catálogo dinámico de productos desde Firestore, filtros por categoría y detalle de producto.
+- Carrito global con Context API y persistencia mediante localStorage.
+- Selección de cantidades y validación de stock.
+- Checkout y generación de órdenes en Firestore.
+- Diseño responsive y alertas con SweetAlert2.
 
-## 🚀 Tecnologías utilizadas
+## Tecnologías
 
-- **React + Vite**
-- **Firebase Firestore** (Base de datos)
-- **React Router DOM**
-- **Context API** (carrito global)
-- **SweetAlert2** (alertas modernas)
-- **CSS puro** (estilo responsive)
-- **LocalStorage** (carrito persistente)
+React 19, JavaScript, Vite, React Router, Firebase Firestore, Context API, CSS y SweetAlert2.
 
----
+## Instalación
 
-## 🛠️ Funcionalidades
+```bash
+git clone https://github.com/eitommy/ProyectoFinalReactSkliarsky.git
+cd ProyectoFinalReactSkliarsky
+npm install
+```
 
-### 🔹 Listado y detalle de productos
-- Los productos se obtienen dinámicamente desde Firebase.
-- Filtro por categorías.
-- Vista detallada con descripción, stock, precio, talle.
+Crear un archivo `.env` con los datos de una aplicación Firebase propia:
 
-### 🔹 Carrito de compras
-- Carrito global con **Context**.
-- Persistente con **localStorage**.
-- Validación de stock real.
-- Botones para **sumar**, **restar** y **eliminar** productos.
-- Botón para **vaciar carrito** con confirmación.
+```dotenv
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+```
 
-### 🔹 ItemCount
-- Selección de unidades con control de stock.
-- Ocultación del contador luego de agregar.
+Configurar Firestore y sus reglas de acceso, y cargar productos de prueba en la colección `products`. La colección `orders` almacena las órdenes de compra. No utilizar datos personales reales para una demostración.
 
-### 🔹 Proceso de compra
-- Formulario de Checkout.
-- Generación de orden en Firestore.
-- Muestra un **ID de compra corto** y limpio.
-- Limpieza del carrito una vez confirmada la compra.
+```bash
+npm run dev
+```
 
----
+Abrir la URL indicada por Vite. Para generar una compilación de producción, ejecutar `npm run build`; para revisar el código, `npm run lint`.
 
-## 📦 Firebase
-
-Colecciones implementadas:
-
-### `products`
-Guarda los productos del e-commerce:
+## Modelo de producto de ejemplo
 
 ```json
 {
   "title": "Remera Deportiva",
   "category": "remeras",
   "price": 15000,
-  "description": "Tela dryfit premium.",
+  "description": "Tela deportiva",
   "image": "URL",
   "size": "L",
   "stock": 10
 }
+```
 
-orders
+## Autor
 
-Almacena cada orden generada con:
-
-comprador
-
-productos
-
-fecha
-
-total
-
-ID corto mostrado al usuario
-
-nstalación y ejecución
-
-Clonar el repositorio:
-
-git clone https://github.com/tunombre/ProyectoFinalSkliarsky.git
-
-
-Instalar dependencias:
-
-npm install
-
-
-Ejecutar servidor de desarrollo:
-
-npm run dev
-
-🔑 Variables de entorno
-
-Crear archivo .env:
-
-VITE_FIREBASE_API_KEY=xxxx
-VITE_FIREBASE_AUTH_DOMAIN=xxxx
-VITE_FIREBASE_PROJECT_ID=xxxx
-VITE_FIREBASE_STORAGE_BUCKET=xxxx
-VITE_FIREBASE_MESSAGING_SENDER_ID=xxxx
-VITE_FIREBASE_APP_ID=xxxx
-
-👤 Autor
-
-Eithan Skliarsky
-Proyecto Final — Curso de React
-SkliarskySport 🏆
+Eithan Skliarsky — proyecto final del curso de React.
